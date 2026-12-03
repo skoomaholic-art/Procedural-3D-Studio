@@ -1,0 +1,1 @@
+{ "style": "low-poly", "rule": "Выраженные грани, ограниченная палитра, простой силуэт", "flatShading": true, "maxPalette": 8, "lodBias": 1, "radialSegments": 5, "foliageDetail": 0, "shadowMin": 0.15 }

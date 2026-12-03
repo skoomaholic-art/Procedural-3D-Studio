@@ -1,0 +1,1 @@
+{ "style": "mobile", "rule": "Минимум материалов, теней и затратных операций; LOD с 15 м", "flatShading": false, "maxPalette": 10, "lodBias": 1, "radialSegments": 6, "foliageDetail": 0, "shadowMin": 0.2, "maxMeshesStatic": 6 }
