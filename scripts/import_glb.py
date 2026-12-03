@@ -40,7 +40,8 @@ with sync_playwright() as p:
                     "preview": prev_rel, "report": f"reports/{mid}/{ver}.json", "status": o.status,
                     "validation": {"geometry": "pass" if report['checks']['geometry']['ok'] else "fail", "visual": "pending", "date": today},
                     "source": {"type": "original-procedural", "license": meta.get('license', 'TBD'), "author": meta.get('author')},
-                    "history": [{"date": today, "action": "import", "by": "claude", "note": "модель сохранена файлом GLB"}]}
+                    "history": [{"date": today, "action": "import", "by": "claude", "note": "модель сохранена файлом GLB"}] if not m.get('note') else [{"date": today, "action": "improve", "by": "claude", "note": m['note']}]}
+        if m.get('note'): passport['previous'] = m.get('previous', '1.0.0')
         (lib / passport['report']).parent.mkdir(parents=True, exist_ok=True); json.dump(report, open(lib / passport['report'], 'w'), ensure_ascii=False, indent=1)
         pres.parent.mkdir(parents=True, exist_ok=True); json.dump(passport, open(pres, 'w'), ensure_ascii=False, indent=2); done += 1
     b.close()
