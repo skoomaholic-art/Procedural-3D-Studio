@@ -22,11 +22,17 @@ description: "Procedural 3D Studio: игровые 3D-модели кодом н
 6. **Публикация:** только с разрешения владельца. `catalog.js publish --branch library/… --yes`, затем PR. В main напрямую не пушить. Нет прав или сети — отдать локальный пакет и прямо сказать об этом.
 7. **В игре** закреплять версию: `catalog.js pin <id>` → libraryRef (commit SHA) + engineVersion + preset@версия. Не зависеть от плавающего main.
 
+## Каждая модель — в библиотеку (из всех проектов)
+- Любая модель, созданная в любом проекте, сохраняется в библиотеку: сделанная генератором студии — `catalog.js save-draft`; написанная прямо в коде игры — выгрузкой в GLB: `scripts/export_page.py` (снимает модели со страницы игры через сниппет-импортёр с `__p3dList/__p3dOne`) → `scripts/import_glb.py` (модель, паспорт, превью, отчёт).
+- В библиотеке только модель, паспорт и лицензия: **без названия проекта, путей, кода игр и сюжетных имён**. Название — простое и понятное: «Человек: солдат», «Лошадь со скелетом», «Пистолет-пулемёт MP 40», «Парусный корабль: бриг».
+- Картинки-фактуры в GLB не кладутся (права не проверены) — сохраняются геометрия, цвета и имена слотов. Чужие модели (Sketchfab, паки, неизвестное происхождение) не импортируются.
+- Сниппеты-импортёры конкретных игр хранятся в приватных репо этих игр, не в студии.
+
 ## Правила, которые нельзя ломать
 - Метры; основание y=0; центр x/z ≈ 0; перед — +z; длинные звенья (забор, стена) — вдоль x.
 - Материал = слот `<модель>.<часть>` в `material.name` и `userData.slot`; `userData.uvm` — метров на повтор фактуры. Текстура подставляется из `tex/models/<слот>.png`.
 - MeshLambertMaterial по умолчанию. MeshStandardMaterial — только где оправдано (`{standard:true}`).
-- Случайность только через `P3D.rng / P3D.stream(seed,'часть')`. Алгоритм — Park–Miller ×16807 из Tumar. Не менять: поменяются утверждённые модели.
+- Случайность только через `P3D.rng / P3D.stream(seed,'часть')`. Алгоритм — Park–Miller ×16807 из исходной игры. Не менять: поменяются утверждённые модели.
 - Склейка обязательна: статичная модель — `P3D.bake` (3–10 мешей), фигура — `P3D.bakeJoints` (шарниры сохраняются, 15–25 мешей).
 - Присланный `.glb` из `models/list.json` важнее процедурной модели. Контракт `MODELS` (define/get/swap/place/along/instanced) не меняется: пресеты подключаются адаптером `P3D.installInto(MODELS, presets)`.
 - Не считать функцию готовой, пока она не найдена в коде и не прошла тест. Не выдумывать скрытые части без пометки.
@@ -49,7 +55,7 @@ description: "Procedural 3D Studio: игровые 3D-модели кодом н
 | шарниры, позы, циклы движения | `animation/` |
 | генераторы: дерево, дом, лошадь, рельеф, камень | `generators/` |
 | пропорции, конструкция, ошибки | `references/*.md` — читать нужный, не все |
-| совместимость с Tumar | `references/project-compatibility.md` |
+| подключение к игре | `references/game-integration.md` |
 
 ## Команды
 ```bash
@@ -60,6 +66,8 @@ python3 scripts/screenshot.py --generator <gen> --params '<json>' --seed N --out
 node scripts/validate.js                   # все генераторы и пресеты
 node scripts/batch.js examples/batch-aul.json [--save-drafts]   # согласованный набор
 node scripts/catalog.js sync|search|load|build|validate|save-draft|set-status|pin|publish
+python3 scripts/export_page.py --root <игра> --harness <страница> --snippet <импортёр.js> --out /tmp/exp/x
+python3 scripts/import_glb.py --names x.names.json --export /tmp/exp/x
 ```
 
 ## Готово, когда

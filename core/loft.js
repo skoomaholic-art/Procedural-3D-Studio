@@ -1,4 +1,4 @@
-// P3D core/loft — протягивание сечений (перенесено из Tumar js/models/animals.js: loftGeo, onRing, densify, ringPatch).
+// P3D core/loft — протягивание сечений (перенесено из исходной игры: loftGeo, onRing, densify, ringPatch).
 // Сечение: {p:[x,y,z], w (полуширина по side), u (вверх по up), d (вниз), n (суперэллипс: 2 — эллипс, >2 — «квадратнее»)}.
 // opt: seg, n, jit (лохматость), js (зерно лохматости), flat (рамка без наклона: side=x, up=y), cap (закрыть торцы),
 //      uS, vS (масштаб UV: u — по обхвату, v — по длине в метрах), twist (радиан на всю длину).

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>Procedural 3D Studio — просмотр GLB</title>
+<style>
+  html,body{margin:0;background:#d9d6cf;font:13px/1.35 system-ui,sans-serif;color:#222}
+  #sheet{position:relative;width:1500px;height:1080px;background:#f4f1ea}
+  canvas{display:block}
+  .lab{position:absolute;background:rgba(255,255,255,.82);padding:2px 7px;border-radius:3px;font-weight:600}
+  #info{position:absolute;left:0;top:900px;width:1500px;height:180px;columns:3;column-gap:24px;padding:10px 12px;box-sizing:border-box;overflow:hidden;font:12px/1.4 ui-monospace,monospace;white-space:pre-wrap}
+  #err{position:absolute;left:10px;top:10px;color:#a00;font-weight:700}
+</style>
+</head>
+<body>
+<div id="sheet"><canvas id="c" width="1500" height="900"></canvas><div id="info"></div><div id="err"></div></div>
+<script src="../vendor/three-r128.min.js"></script>
+<script src="../vendor/GLTFLoader-r128.js"></script>
+<script src="../dist/p3d.js"></script>
+<script>
+// Лист: 5 обязательных ракурсов — спереди (+z), сбоку (+x), сзади, сверху, перспектива — и перспектива сзади; рядом — силуэт человека 1.75 м и сетка 1 м.
+// Что показывать: window.__P3D_SPEC = {generator, params, seed} | {preset, presets:[...]} или #<json> в адресе.
+(function(){
+  const errBox=document.getElementById('err');
+  window.onerror=(m)=>{ errBox.textContent=m; document.title='ERROR'; };
+  const spec = window.__P3D_SPEC || (location.hash.length>1 ? JSON.parse(decodeURIComponent(location.hash.slice(1))) : {generator:'nature.tree', params:{}, seed:42});
+  const W=1500,H=900, renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'), antialias:true, preserveDrawingBuffer:true});
+  renderer.setPixelRatio(1); renderer.setSize(W,H,false); renderer.outputEncoding=THREE.sRGBEncoding; renderer.shadowMap.enabled=true; renderer.setScissorTest(true);
+  const scene=new THREE.Scene(); scene.background=new THREE.Color(0xd9d6cf);
+  scene.add(new THREE.HemisphereLight(0xeef2ff,0x8a7a62,0.75));
+  const sun=new THREE.DirectionalLight(0xfff4e0,0.85); sun.position.set(6,12,8); sun.castShadow=true; sun.shadow.mapSize.set(2048,2048); scene.add(sun);
+  const t0=performance.now();
+  new THREE.GLTFLoader().load(spec.glb, gl=>{ const model=gl.scene; const genMs=performance.now()-t0; model.traverse(o=>{ if(o.isMesh){ o.castShadow=o.receiveShadow=true; } }); go(model,genMs); }, undefined, e=>{ errBox.textContent='GLB: '+e; document.title='ERROR'; });
+  function go(model, genMs){
+  scene.add(model);
+  const box=new THREE.Box3().setFromObject(model), size=box.getSize(new THREE.Vector3()), ctr=box.getCenter(new THREE.Vector3());
+  const R=Math.max(size.x,size.y,size.z,1.8);
+  sun.shadow.camera.left=sun.shadow.camera.bottom=-R*1.5; sun.shadow.camera.right=sun.shadow.camera.top=R*1.5; sun.shadow.camera.far=R*8+40; sun.target.position.copy(ctr); scene.add(sun.target);
+  // земля, сетка 1 м, человек 1.75 м
+  const ground=new THREE.Mesh(new THREE.PlaneGeometry(R*8,R*8).rotateX(-Math.PI/2), new THREE.MeshLambertMaterial({color:0xbfb8a8})); ground.receiveShadow=true; scene.add(ground);
+  const grid=new THREE.GridHelper(Math.ceil(R*4/1)*1*2, Math.ceil(R*4)*2, 0x8a8478, 0xa8a294); grid.position.y=0.002; scene.add(grid);
+  const human=new THREE.Group(), hm=new THREE.MeshLambertMaterial({color:0x3a4a6a});
+  const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.14,0.62,10),hm); torso.position.y=1.17; human.add(torso);
+  const head=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,8),hm); head.position.y=1.63; human.add(head);
+  for(const s of [-1,1]){ const l=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.86,8),hm); l.position.set(s*0.09,0.43,0); human.add(l); }
+  human.position.set(box.max.x+0.6, 0, ctr.z); human.traverse(o=>{ if(o.isMesh) o.castShadow=true; }); scene.add(human);
+  // ракурсы
+  const span=Math.max(size.x,size.z,size.y)*0.62+0.4, D=span*6, views=[
+    {name:'спереди (+z)', vp:[0,450,500,450],    pos:[ctr.x, ctr.y, ctr.z+D], ortho:true},
+    {name:'сбоку (+x)',   vp:[500,450,500,450],  pos:[ctr.x+D, ctr.y, ctr.z], ortho:true},
+    {name:'сзади',        vp:[1000,450,500,450], pos:[ctr.x, ctr.y, ctr.z-D], ortho:true},
+    {name:'сверху',       vp:[0,0,500,450],      pos:[ctr.x, ctr.y+D, ctr.z+0.001], ortho:true},
+    {name:'перспектива',  vp:[500,0,500,450],    pos:[ctr.x+span*1.9, ctr.y+span*1.1, ctr.z+span*2.4], ortho:false},
+    {name:'перспектива сзади', vp:[1000,0,500,450], pos:[ctr.x-span*2.2, ctr.y+span*0.7, ctr.z-span*2.0], ortho:false}];
+  const sheet=document.getElementById('sheet');
+  for(const v of views){
+    const [x,y,w,h]=v.vp; const asp=w/h; let cam;
+    if(v.ortho){ const s=span*1.08; cam=new THREE.OrthographicCamera(-s*asp,s*asp,s,-s,0.01,span*20); }
+    else cam=new THREE.PerspectiveCamera(35,asp,0.05,span*30);
+    cam.position.set(...v.pos); cam.lookAt(ctr); if(v.name==='сверху'){ cam.up.set(0,0,-1); cam.lookAt(ctr); }
+    renderer.setViewport(x,y,w,h); renderer.setScissor(x,y,w,h); renderer.render(scene,cam); renderer.shadowMap.autoUpdate=false; /* тени считаются один раз: иначе проход теней пишет в соседние клетки листа */
+    const lab=document.createElement('div'); lab.className='lab'; lab.textContent=v.name; lab.style.left=(x+8)+'px'; lab.style.top=(H-y-h+8)+'px'; sheet.appendChild(lab);
+  }
+  const m=P3D.measureModel(model), val=P3D.validateMesh(model,{centered:false, requireSlots:false}), info={generator:'glb', version:'', seed:'-', params:spec.title||''};
+  const rinfo=renderer.info.render;
+  const txt={ model: spec.id||spec.glb, generator: info.generator+'@'+info.version, seed: info.seed, size_m: m.size, meshes: m.meshes, materials: m.materials, triangles: m.triangles, draw_calls_frame: rinfo.calls, gen_ms: Math.round(genMs), valid: val.ok, errors: val.errors, warnings: val.warnings.slice(0,4), params: info.params };
+  document.getElementById('info').textContent=JSON.stringify(txt,null,1).replace(/[{}"]/g,'').replace(/^\s*\n/gm,'');
+  window.__P3D_RESULT={metrics:m, validation:val, genMs, chain:info.chain||null, hash:P3D.geometryHash(model)};
+  document.title='READY';
+  }
+})();
+</script>
+</body>
+</html>

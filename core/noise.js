@@ -1,4 +1,4 @@
-// P3D core/noise — 3D value noise (тот же h3/n3, что в Tumar buildings.js) и фрактальная сумма.
+// P3D core/noise — 3D value noise (тот же h3/n3, что в исходной игре) и фрактальная сумма.
 (function (root) {
   'use strict';
   const P3D = root.P3D = root.P3D || {};

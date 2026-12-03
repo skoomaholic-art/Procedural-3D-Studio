@@ -3,10 +3,10 @@
 const test = require('node:test'), assert = require('node:assert');
 const P = require('../index.node.js'), THREE = globalThis.THREE;
 
-test('rng: тот же алгоритм, что в Tumar (Park–Miller ×16807)', () => {
-  // эталон — копия функции из Tumar js/models/buildings.js
-  function tumarRng(seed) { let s = (Math.abs(seed | 0) % 2147483646) + 1; return (a = 0, b = 1) => { s = (s * 16807) % 2147483647; return a + (b - a) * ((s - 1) / 2147483646); }; }
-  for (const seed of [1, 7, 42, 571, 123456]) { const a = P.rng(seed), b = tumarRng(seed); for (let i = 0; i < 50; i++) assert.strictEqual(a(), b()); }
+test('rng: тот же алгоритм, что в исходных играх (Park–Miller ×16807)', () => {
+  // эталон — копия функции из исходной игры
+  function refRng(seed) { let s = (Math.abs(seed | 0) % 2147483646) + 1; return (a = 0, b = 1) => { s = (s * 16807) % 2147483647; return a + (b - a) * ((s - 1) / 2147483646); }; }
+  for (const seed of [1, 7, 42, 571, 123456]) { const a = P.rng(seed), b = refRng(seed); for (let i = 0; i < 50; i++) assert.strictEqual(a(), b()); }
 });
 
 test('stream: независимые потоки и повторяемость', () => {
