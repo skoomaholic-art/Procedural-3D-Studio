@@ -5,5 +5,5 @@
 - Генераторы: nature.tree, buildings.house, animals.horse, terrain.patch, terrain.rock.
 - Анимация: шарниры, позы, шаг/рысь/галоп, ветер, колёса, крылья. LOD, инстансы, кэш. SDF + surface nets. Ветвление.
 - Просмотрщик 6 ракурсов, screenshot.py, bench, catalog (sync/search/load/build/validate/save-draft/set-status/pin/publish), batch.
-- Лицензия CC BY-NC 4.0 (three.js в vendor — MIT).
+- Лицензия кода: PolyForm Noncommercial 1.0.0 (three.js в vendor — MIT).
 - Скилл переименован в procedural-3d-studio.

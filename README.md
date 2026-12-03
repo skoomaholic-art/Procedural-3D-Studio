@@ -35,4 +35,4 @@ node scripts/catalog.js sync && node scripts/catalog.js search --category nature
 Студия 2.0.0 · схема 1 · three.js r128 (vendor, MIT). Генераторы версионируются отдельно (`id@major.minor.patch`); пресет ссылается на версию генератора, совместимой считается та же major-версия не ниже указанной.
 
 ## Лицензия
-[CC BY-NC 4.0](https://creativecommons.org/licenses/by-nc/4.0/) © 2026 skoomaholic-art — см. `LICENSE`. Использование и изменение с указанием автора, без коммерческих целей; коммерческое — по договорённости. `vendor/three-r128.min.js` — three.js под MIT.
+Код — [PolyForm Noncommercial 1.0.0](https://polyformproject.org/licenses/noncommercial/1.0.0) © 2026 skoomaholic-art (см. `LICENSE`): бесплатно для некоммерческого использования, коммерческое — по договорённости. `vendor/three-r128.min.js` — three.js под MIT. Модели библиотеки — CC BY-NC 4.0.
