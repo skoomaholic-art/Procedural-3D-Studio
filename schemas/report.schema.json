@@ -1,0 +1,12 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Отчёт проверки модели",
+  "type": "object",
+  "required": ["id", "version", "date", "ok", "checks"],
+  "properties": {
+    "id": { "type": "string" }, "version": { "type": "string" }, "date": { "type": "string" }, "ok": { "type": "boolean" },
+    "engine": { "type": "object" }, "metrics": { "type": "object" },
+    "checks": { "type": "object", "description": "geometry, scale, determinism, budget, slots, rig, visual — каждая {ok, details}" },
+    "errors": { "type": "array" }, "warnings": { "type": "array" }, "iterations": { "type": "integer" }
+  }
+}

@@ -1,0 +1,29 @@
+{
+  "core": [
+    "core/random.js",
+    "core/noise.js",
+    "core/uv.js",
+    "core/materials.js",
+    "core/geometry.js",
+    "core/loft.js",
+    "core/deformation.js",
+    "core/merge.js",
+    "core/measure.js",
+    "core/registry.js"
+  ],
+  "extra": [
+    "core/lsystem.js",
+    "core/sdf.js",
+    "optimization/lod.js",
+    "optimization/instancing.js",
+    "animation/joints.js",
+    "animation/poses.js",
+    "animation/locomotion.js"
+  ],
+  "generators": [
+    "generators/trees.js",
+    "generators/buildings.js",
+    "generators/animals.js",
+    "generators/terrain.js"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Индекс каталога Model-Library-and-Preset-Memory",
+  "type": "object",
+  "required": ["schemaVersion", "updated", "models"],
+  "properties": {
+    "schemaVersion": { "const": 1 }, "updated": { "type": "string" }, "engineMin": { "type": "string" },
+    "models": { "type": "array", "items": { "type": "object", "required": ["id", "version", "category", "status", "path"],
+      "properties": { "id": {}, "version": {}, "category": {}, "status": {}, "path": {}, "tags": {}, "style": {}, "triangles": {}, "extends": {}, "generator": {}, "preview": {} } } }
+  }
+}

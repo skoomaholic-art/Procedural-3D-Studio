@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8"><title>P3D bench</title><style>body{margin:0}</style></head>
+<body><canvas id="c" width="960" height="540"></canvas>
+<script src="../vendor/three-r128.min.js"></script><script src="../dist/p3d.js"></script>
+<script>
+// Типовая сцена для замеров: N копий модели инстансами + M уникальных; 120 кадров; draw calls, треугольники, мс/кадр, время генерации.
+(function(){
+  const spec=window.__P3D_BENCH||{generator:'nature.tree',params:{species:'oak'},instances:200,unique:10};
+  const r=new THREE.WebGLRenderer({canvas:document.getElementById('c'),antialias:false}); r.shadowMap.enabled=!!spec.shadows;
+  const s=new THREE.Scene(); s.background=new THREE.Color(0xcfd6dc); s.add(new THREE.HemisphereLight(0xffffff,0x887766,1)); const sun=new THREE.DirectionalLight(0xffffff,.6); sun.position.set(30,60,20); sun.castShadow=!!spec.shadows; s.add(sun);
+  const t0=performance.now(); const base=P3D.build(spec.generator,spec.params||{},1); const gen1=performance.now()-t0;
+  const items=[]; const rnd=P3D.rng(9); for(let i=0;i<spec.instances;i++) items.push({x:rnd(-80,80),z:rnd(-80,80),ry:rnd(0,6.28),s:rnd(.8,1.2)});
+  s.add(P3D.instanceField(base,items,{castShadow:!!spec.shadows}));
+  const t1=performance.now(); for(let i=0;i<spec.unique;i++){ const g=P3D.build(spec.generator,spec.params||{},100+i); g.position.set(rnd(-40,40),0,rnd(-40,40)); s.add(g); } const genU=(performance.now()-t1)/Math.max(1,spec.unique);
+  const cam=new THREE.PerspectiveCamera(55,960/540,.5,500); cam.position.set(0,25,95); cam.lookAt(0,0,0);
+  r.render(s,cam); const info={calls:r.info.render.calls,triangles:r.info.render.triangles};
+  let n=0; const ts=performance.now(); (function loop(){ cam.position.x=Math.sin(n*.01)*20; cam.lookAt(0,0,0); r.render(s,cam); if(++n<120) requestAnimationFrame(loop); else { const ms=(performance.now()-ts)/n; window.__P3D_BENCH_RESULT=Object.assign(info,{msPerFrame:+ms.toFixed(2),genFirstMs:Math.round(gen1),genAvgMs:Math.round(genU),instances:spec.instances,unique:spec.unique,memory:r.info.memory}); document.title='READY'; } })();
+})();
+</script></body></html>

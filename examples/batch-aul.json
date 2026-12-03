@@ -1,0 +1,10 @@
+{
+  "name": "aul-1942",
+  "style": "stylized-realistic",
+  "items": [
+    { "preset": "house.adobe.base", "count": 4, "seed": 100, "vary": { "width": [5, 6.5, 7, 5.5], "windowsFront": [1, 2, 2, 1], "damage": [0, 0, 0.3, 0] }, "idPrefix": "aul.house" },
+    { "generator": "nature.tree", "params": { "species": "poplar" }, "count": 3, "seed": 200, "vary": { "height": [12, 14, 16] }, "idPrefix": "aul.poplar" },
+    { "preset": "horse.base", "count": 3, "seed": 300, "vary": { "coatColor": ["#3a2a20", "#8a5a34", "#c8b8a0"], "pose": ["idle", "graze", "alert"] }, "idPrefix": "aul.horse" },
+    { "generator": "terrain.rock", "count": 4, "seed": 400, "vary": { "width": [0.6, 1.2, 2.5, 0.9] }, "idPrefix": "aul.rock" }
+  ]
+}

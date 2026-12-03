@@ -1,0 +1,10 @@
+{
+  "library": "skoomaholic-art/Model-Library-and-Preset-Memory",
+  "url": "https://github.com/skoomaholic-art/Model-Library-and-Preset-Memory",
+  "branch": "main",
+  "localPath": "../model-library-and-preset-memory",
+  "cachePath": ".p3d-cache/library",
+  "pinnedRef": null,
+  "schemaVersion": 1,
+  "publish": { "mode": "branch-pr", "requireExplicitFlag": true }
+}
