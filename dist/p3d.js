@@ -1441,8 +1441,9 @@
     [-0.93, 1.36, 1.24, 0.03], [-0.88, 1.46, 1.07, 0.15], [-0.78, 1.51, 0.99, 0.25], [-0.6, 1.52, 0.95, 0.31], [-0.36, 1.49, 0.87, 0.35], [-0.1, 1.47, 0.82, 0.37],
     [0.16, 1.49, 0.8, 0.36], [0.38, 1.55, 0.84, 0.32], [0.58, 1.53, 0.92, 0.27], [0.74, 1.44, 1.0, 0.23], [0.85, 1.33, 1.08, 0.17], [0.92, 1.24, 1.15, 0.07], [0.94, 1.2, 1.18, 0.02]];
 
-  function bodyTable(bodyK, legLift, buildK) {
-    return HB.map(([z, t, b, w]) => { const mid = (t + b) / 2 + legLift, half = (t - b) / 2 * bodyK; return [z * bodyK, mid + half, mid - half, w * bodyK * buildK]; });
+  function bodyTable(bodyK, legLift, buildK, old = 0) {
+    // старость: просевшая спина (верх середины туловища ниже)
+    return HB.map(([z, t, b, w]) => { const sag = old * 0.05 * Math.max(0, 1 - Math.abs(z + 0.05) / 0.45); const mid = (t + b) / 2 + legLift, half = (t - b) / 2 * bodyK; return [z * bodyK, mid + half - sag, mid - half, w * bodyK * buildK]; });
   }
   function at(B, z) { let i = 0; while (i < B.length - 2 && B[i + 1][0] < z) i++; const a = B[i], b = B[i + 1], k = Math.max(0, Math.min(1, (z - a[0]) / (b[0] - a[0]))); return a.map((v, j) => v + (b[j] - v) * k); }
 
@@ -1468,7 +1469,7 @@
     const THREE = root.THREE, mt = P3D.materials('horse');
     const foal = Math.max(0, Math.min(1, (2.5 - p.age) / 2.2)), old = Math.max(0, (p.age - 16) / 10);
     const bodyK = 1 - 0.22 * foal, legLift = 0.16 * foal, buildK = p.build * (1 - 0.12 * foal);
-    const B = bodyTable(bodyK, legLift, buildK);
+    const B = bodyTable(bodyK, legLift, buildK, Math.min(1, old));
     const coat = p.coatColor, mane = p.maneColor != null ? p.maneColor : P3D.shade(coat, 0.38);
     const mats = {
       coat: mt('coat', coat, { tex: 'fur.jpg', uvm: 0.6 }), mane: mt('mane', mane, { tex: 'fur.jpg', uvm: 0.3, side: 'double' }),
@@ -1539,7 +1540,7 @@
     }
 
     // рост в холке приводится к заданному одним масштабом
-    const withers = Math.max(...B.map(r => r[1])), k = p.height / withers * (1 - 0.0 * old);
+    const withers = Math.max(...B.map(r => r[1])), k = p.height / withers;
     g.scale.setScalar(k);
     P3D.bakeJoints(g);
     P3D.applyShadows(g, 0.07 / k);
