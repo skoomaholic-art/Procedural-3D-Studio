@@ -1,4 +1,9 @@
 # Changelog
+## 2.1.0 — 2026-12-03
+- Импорт моделей из игр: viewer/glb.html, scripts/export_page.py (+ importers/common.js), scripts/import_glb.py, scripts/strip_glb.py; vendor GLTFLoader/GLTFExporter r128.
+- catalog: пресеты-файлы GLB (generator import.glb@1.0.0) — проверка файла вместо сборки.
+- SKILL.md: каждая модель из любого проекта — в библиотеку, без указания проекта.
+
 ## 2.0.0 — 2026-12-03
 - Ядро вынесено из повторяющихся хелперов Tumar: random, noise, geometry, loft (+sweep, surfacePoint, attach, cap, twist), deformation, uv, materials, merge (bake/bakeJoints), measure.
 - Реестр генераторов и пресетов, адаптер к MODELS, проверка параметров.

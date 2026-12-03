@@ -1,4 +1,4 @@
-/* Procedural 3D Studio v2.0.0 — dist/p3d.js, собран scripts/bundle.js. Нужен глобальный THREE (r128+). */
+/* Procedural 3D Studio v2.1.0 — dist/p3d.js, собран scripts/bundle.js. Нужен глобальный THREE (r128+). */
 
 /* ---- core/random.js ---- */
 // P3D core/random — детерминированная случайность.

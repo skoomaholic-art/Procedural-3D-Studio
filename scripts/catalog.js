@@ -71,6 +71,7 @@ function checkSchema(obj, schema, where = '') {
 
 function validatePreset(p, presets, P) {
   const schema = readJSON(path.join(STUDIO, 'schemas/preset.schema.json')), errs = checkSchema(p, schema), look = lookupFactory(presets);
+  if (String(p.generator || '').startsWith('import.glb@')) { if (!p.params || !p.params.file || !fs.existsSync(path.join(libDir(), p.params.file))) errs.push('нет файла GLB ' + (p.params && p.params.file)); return errs; }
   try { const r = P.resolvePreset(p, look); const gen = P.getGenerator(r.generator); const v = P.validateParams(gen.params, r.params); if (!v.ok) errs.push(...v.errors); }
   catch (e) { errs.push(e.message); }
   return errs;
@@ -132,6 +133,7 @@ const CMD = {
   load() { const presets = allPresets(), p = lookupFactory(presets)(args[1]); if (!p) { console.error('нет пресета ' + args[1]); process.exit(2); } const P = require('../index.node.js'); console.log(JSON.stringify({ preset: p, resolved: P.resolvePreset(p, lookupFactory(presets)) }, null, 1)); },
   build() {
     const presets = allPresets(), p = lookupFactory(presets)(args[1]); if (!p) { console.error('нет пресета ' + args[1]); process.exit(2); }
+    if (String(p.generator).startsWith('import.glb@')) { console.log(JSON.stringify({ id: p.id, glb: p.params.file, note: 'модель хранится файлом GLB: загрузить THREE.GLTFLoader, превью ' + p.preview }, null, 1)); return; }
     const { report } = buildAndReport(p, presets, { shots: !!opt('shots') });
     if (opt('write')) { writeJSON(path.join(libDir(), 'reports', p.id, p.version + '.json'), report); }
     console.log(JSON.stringify(report, null, 1)); process.exit(report.ok ? 0 : 1);
