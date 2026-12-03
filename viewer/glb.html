@@ -34,7 +34,7 @@
   function go(model, genMs){
   scene.add(model);
   const box=new THREE.Box3().setFromObject(model), size=box.getSize(new THREE.Vector3()), ctr=box.getCenter(new THREE.Vector3());
-  const R=Math.max(size.x,size.y,size.z,1.8);
+  const R=Math.max(size.x,size.y,size.z,0.3), small=Math.max(size.x,size.y,size.z)<0.7;
   sun.shadow.camera.left=sun.shadow.camera.bottom=-R*1.5; sun.shadow.camera.right=sun.shadow.camera.top=R*1.5; sun.shadow.camera.far=R*8+40; sun.target.position.copy(ctr); scene.add(sun.target);
   // земля, сетка 1 м, человек 1.75 м
   const ground=new THREE.Mesh(new THREE.PlaneGeometry(R*8,R*8).rotateX(-Math.PI/2), new THREE.MeshLambertMaterial({color:0xbfb8a8})); ground.receiveShadow=true; scene.add(ground);
@@ -43,9 +43,9 @@
   const torso=new THREE.Mesh(new THREE.CylinderGeometry(0.17,0.14,0.62,10),hm); torso.position.y=1.17; human.add(torso);
   const head=new THREE.Mesh(new THREE.SphereGeometry(0.11,12,8),hm); head.position.y=1.63; human.add(head);
   for(const s of [-1,1]){ const l=new THREE.Mesh(new THREE.CylinderGeometry(0.07,0.055,0.86,8),hm); l.position.set(s*0.09,0.43,0); human.add(l); }
-  human.position.set(box.max.x+0.6, 0, ctr.z); human.traverse(o=>{ if(o.isMesh) o.castShadow=true; }); scene.add(human);
+  human.position.set(box.max.x+(small?0.3:0.6), 0, ctr.z); if(small) human.visible=false; /* мелкий предмет — крупно, без фигуры человека (габарит в подписи) */ human.traverse(o=>{ if(o.isMesh) o.castShadow=true; }); scene.add(human);
   // ракурсы
-  const span=Math.max(size.x,size.z,size.y)*0.62+0.4, D=span*6, views=[
+  const span=Math.max(size.x,size.z,size.y)*0.62+(small?0.05:0.4), D=span*6, views=[
     {name:'спереди (+z)', vp:[0,450,500,450],    pos:[ctr.x, ctr.y, ctr.z+D], ortho:true},
     {name:'сбоку (+x)',   vp:[500,450,500,450],  pos:[ctr.x+D, ctr.y, ctr.z], ortho:true},
     {name:'сзади',        vp:[1000,450,500,450], pos:[ctr.x, ctr.y, ctr.z-D], ortho:true},
