@@ -151,7 +151,8 @@ const CMD = {
     if (existing && existing.status === 'approved') { console.error('отказ: ' + p.id + '@' + p.version + ' утверждена — новая версия: --bump'); process.exit(3); }
     if (!p.category) { const parent = p.extends && lookupFactory(presets)(p.extends); p.category = parent ? parent.category : (p.generator ? P.getGenerator(p.generator).category : 'props'); }
     p.status = 'draft'; p.schemaVersion = 1;
-    p.source = p.source || { type: p.extends ? 'derived' : 'original-procedural', license: 'TBD', origin: 'Procedural 3D Studio' };
+    const libMeta = fs.existsSync(path.join(lib, 'library.json')) ? readJSON(path.join(lib, 'library.json')) : {};
+    p.source = p.source || { type: p.extends ? 'derived' : 'original-procedural', license: libMeta.license || 'TBD', author: libMeta.author, origin: 'Procedural 3D Studio' };
     p.history = [...(p.history || []), { date: today(), action: existing ? 'update-draft' : 'create-draft', by: opt('by') || 'claude', note: opt('note') || '' }];
     const file = path.join(lib, 'presets', p.category, p.id, p.version + '.json');
     const errs = validatePreset(p, [...presets.filter(x => !(x.id === p.id && x.version === p.version)), p], P); if (errs.length) { console.error('ошибки пресета: ' + errs.join('; ')); process.exit(4); }
