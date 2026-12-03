@@ -3,7 +3,7 @@
   "version": "2.0.0",
   "description": "Procedural 3D Studio — процедурные игровые 3D-модели на three.js: ядро, генераторы, пресеты, проверка и библиотека моделей",
   "private": true,
-  "license": "UNLICENSED",
+  "license": "CC-BY-NC-4.0",
   "main": "index.node.js",
   "engines": { "node": ">=18" },
   "scripts": {
