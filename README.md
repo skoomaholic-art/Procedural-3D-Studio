@@ -20,14 +20,14 @@ node scripts/catalog.js sync && node scripts/catalog.js search --category nature
 ## Состав
 | Папка | Что внутри |
 |---|---|
-| `core/` | random (Park–Miller из Tumar), noise, geometry, loft/sweep/attach, deformation, uv, materials, merge, measure, registry (генераторы, пресеты, адаптер MODELS), lsystem, sdf |
+| `core/` | random (Park–Miller, как в исходных играх), noise, geometry, loft/sweep/attach, deformation, uv, materials, merge, measure, registry (генераторы, пресеты, адаптер MODELS), lsystem, sdf |
 | `generators/` | `nature.tree`, `buildings.house`, `animals.horse`, `terrain.patch`, `terrain.rock` (все 2.0.0) |
 | `animation/` | шарниры, позы, циклы: шаг/рысь/галоп, двуногие, крылья, колёса, ветер |
 | `optimization/` | упрощение и LOD, инстансы с вариацией цвета, кэш моделей |
 | `viewer/` | лист 6 ракурсов для проверки, сцена-замер `bench.html` |
 | `scripts/` | catalog (клиент библиотеки), build-model, validate, batch, screenshot.py, bench.py, bundle |
 | `schemas/` | preset (паспорт модели), report, index — JSON Schema |
-| `references/` | пропорции и конструкция по семействам, совместимость с Tumar, ловушки |
+| `references/` | пропорции и конструкция по семействам, подключение к игре, ловушки |
 | `presets/` | профили стиля: low-poly, stylized, stylized-realistic, mobile |
 | `tests/` | node:test |
 

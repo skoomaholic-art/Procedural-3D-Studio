@@ -1,1 +1,1 @@
-{ "style": "stylized-realistic", "rule": "Правдоподобная форма, упрощённые детали; основной стиль Tumar", "flatShading": false, "maxPalette": 24, "lodBias": 0, "radialSegments": 10, "foliageDetail": 1, "shadowMin": 0.07 }
+{ "style": "stylized-realistic", "rule": "Правдоподобная форма, упрощённые детали", "flatShading": false, "maxPalette": 24, "lodBias": 0, "radialSegments": 10, "foliageDetail": 1, "shadowMin": 0.07 }

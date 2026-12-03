@@ -2,13 +2,13 @@
 
 /* ---- core/random.js ---- */
 // P3D core/random — детерминированная случайность.
-// Алгоритм перенесён из Tumar без изменений (Park–Miller, множитель 16807): смена алгоритма поменяла бы
+// Алгоритм перенесён из исходной игры без изменений (Park–Miller, множитель 16807): смена алгоритма поменяла бы
 // уже утверждённые модели. Независимые потоки (ветки, листья, материал) — через stream(seed, 'имя').
 (function (root) {
   'use strict';
   const P3D = root.P3D = root.P3D || {};
 
-  // rng(seed) → функция r(a=0, b=1); тот же код, что в Tumar js/models/buildings*.js
+  // rng(seed) → функция r(a=0, b=1); тот же код, что в исходной игре
   function rng(seed) {
     let s = (Math.abs(seed | 0) % 2147483646) + 1;
     return (a = 0, b = 1) => { s = (s * 16807) % 2147483647; return a + (b - a) * ((s - 1) / 2147483646); };
@@ -45,7 +45,7 @@
 
 
 /* ---- core/noise.js ---- */
-// P3D core/noise — 3D value noise (тот же h3/n3, что в Tumar buildings.js) и фрактальная сумма.
+// P3D core/noise — 3D value noise (тот же h3/n3, что в исходной игре) и фрактальная сумма.
 (function (root) {
   'use strict';
   const P3D = root.P3D = root.P3D || {};
@@ -131,9 +131,9 @@
 
 /* ---- core/materials.js ---- */
 // P3D core/materials — материалы-слоты '<модель>.<часть>' с кэшем.
-// Имя слота хранится в material.name и material.userData.slot (как в Tumar): по нему MODELS.skinSlots
+// Имя слота хранится в material.name и material.userData.slot (как в исходной игре): по нему MODELS.skinSlots
 // подставляет картинку tex/models/<слот>.png. userData.uvm — метров на повтор фактуры (для generateUV при склейке).
-// Фактура по умолчанию берётся у игры: если есть глобальная MT(color, tex, rep, o) (Tumar) — через неё,
+// Фактура по умолчанию берётся у игры: если есть глобальная MT(color, tex, rep, o) (игра) — через неё,
 // иначе через P3D.config.texture(name, rep) → THREE.Texture | null, иначе просто цвет.
 (function (root) {
   'use strict';
@@ -174,7 +174,7 @@
   // фабрика на одну модель: const mt = P3D.materials('oak'); mt('bark', 0x5a4632, {tex:'wood.jpg', uvm:.8})
   function materials(model) { return (part, color, opts) => material(model + '.' + part, color, opts); }
 
-  // осветлить/затемнить цвет (как shade() в Tumar)
+  // осветлить/затемнить цвет (как shade() в исходной игре)
   function shade(c, k) {
     const r = Math.min(255, ((c >> 16) & 255) * k) | 0, g = Math.min(255, ((c >> 8) & 255) * k) | 0, b = Math.min(255, (c & 255) * k) | 0;
     return (r << 16) | (g << 8) | b;
@@ -200,7 +200,7 @@
 
 /* ---- core/geometry.js ---- */
 // P3D core/geometry — простые тела, вращение профиля, выдавливание, трубки, повторения.
-// Перенесено из хелперов Tumar (add, box/puv, cbox, lathe, tube, rod, pillow) и дополнено mirror/radialArray/scatter.
+// Перенесено из хелперов игр (add, box/puv, cbox, lathe, tube, rod, pillow) и дополнено mirror/radialArray/scatter.
 (function (root) {
   'use strict';
   const P3D = root.P3D = root.P3D || {};
@@ -219,7 +219,7 @@
   const sph = (r, ws = 10, hs = 8) => new (T().SphereGeometry)(r, ws, hs);
   const cone = (r, h, seg = 8) => new (T().ConeGeometry)(r, h, seg);
 
-  // ящик с фаской r (сглаженные рёбра) — как cbox в Tumar
+  // ящик с фаской r (сглаженные рёбра) — как cbox в исходной игре
   function cbox(w, h, d, r = 0.01) {
     const geo = new (T().BoxGeometry)(1, 1, 1, 3, 3, 3), p = geo.attributes.position, H = [w / 2, h / 2, d / 2];
     r = Math.min(r, H[0] * 0.8, H[1] * 0.8, H[2] * 0.8);
@@ -304,7 +304,7 @@
 
 
 /* ---- core/loft.js ---- */
-// P3D core/loft — протягивание сечений (перенесено из Tumar js/models/animals.js: loftGeo, onRing, densify, ringPatch).
+// P3D core/loft — протягивание сечений (перенесено из исходной игры: loftGeo, onRing, densify, ringPatch).
 // Сечение: {p:[x,y,z], w (полуширина по side), u (вверх по up), d (вниз), n (суперэллипс: 2 — эллипс, >2 — «квадратнее»)}.
 // opt: seg, n, jit (лохматость), js (зерно лохматости), flat (рамка без наклона: side=x, up=y), cap (закрыть торцы),
 //      uS, vS (масштаб UV: u — по обхвату, v — по длине в метрах), twist (радиан на всю длину).
@@ -760,7 +760,7 @@
     g.userData.p3d.preset = preset.id; g.userData.p3d.presetVersion = preset.version; g.userData.p3d.chain = r.chain; g.name = preset.id; return g;
   }
 
-  // регистрация пресетов в существующем MODELS игры (Tumar: js/core/props.js) без смены его контракта
+  // регистрация пресетов в существующем MODELS игры  без смены его контракта
   function installInto(models, presets, lookup) {
     const byId = {}; presets.forEach(p => { byId[p.id] = p; byId[p.id + '@' + p.version] = p; });
     const look = lookup || (ref => byId[ref] || byId[parseRef(ref).id]);
@@ -1429,7 +1429,7 @@
 
 /* ---- generators/animals.js ---- */
 // P3D generators/animals — лошадь (казахская степная по умолчанию) с ригом четвероногого.
-// Тело — лофт сечений-суперэллипсов по таблице [z, верх, низ, полуширина] (из Tumar js/models/animals.js, конь ~152 см в холке),
+// Тело — лофт сечений-суперэллипсов по таблице [z, верх, низ, полуширина] (из исходной игры, конь ~152 см в холке),
 // шея, голова, ноги, хвост — лофты в своих шарнирах. Шарниры: body, neck, head, tail, legFL/FR/BL/BR, kneeFL/FR/BL/BR.
 // Смотрит в +z. Форма (рост, масть, грива, возраст, сложение) отделена от позы (pose) и снаряжения (saddle, bridle).
 (function (root) {

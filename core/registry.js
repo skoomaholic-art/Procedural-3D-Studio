@@ -77,7 +77,7 @@
     g.userData.p3d.preset = preset.id; g.userData.p3d.presetVersion = preset.version; g.userData.p3d.chain = r.chain; g.name = preset.id; return g;
   }
 
-  // регистрация пресетов в существующем MODELS игры (Tumar: js/core/props.js) без смены его контракта
+  // регистрация пресетов в существующем MODELS игры  без смены его контракта
   function installInto(models, presets, lookup) {
     const byId = {}; presets.forEach(p => { byId[p.id] = p; byId[p.id + '@' + p.version] = p; });
     const look = lookup || (ref => byId[ref] || byId[parseRef(ref).id]);

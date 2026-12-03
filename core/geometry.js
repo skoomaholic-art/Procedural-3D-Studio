@@ -1,5 +1,5 @@
 // P3D core/geometry — простые тела, вращение профиля, выдавливание, трубки, повторения.
-// Перенесено из хелперов Tumar (add, box/puv, cbox, lathe, tube, rod, pillow) и дополнено mirror/radialArray/scatter.
+// Перенесено из хелперов игр (add, box/puv, cbox, lathe, tube, rod, pillow) и дополнено mirror/radialArray/scatter.
 (function (root) {
   'use strict';
   const P3D = root.P3D = root.P3D || {};
@@ -18,7 +18,7 @@
   const sph = (r, ws = 10, hs = 8) => new (T().SphereGeometry)(r, ws, hs);
   const cone = (r, h, seg = 8) => new (T().ConeGeometry)(r, h, seg);
 
-  // ящик с фаской r (сглаженные рёбра) — как cbox в Tumar
+  // ящик с фаской r (сглаженные рёбра) — как cbox в исходной игре
   function cbox(w, h, d, r = 0.01) {
     const geo = new (T().BoxGeometry)(1, 1, 1, 3, 3, 3), p = geo.attributes.position, H = [w / 2, h / 2, d / 2];
     r = Math.min(r, H[0] * 0.8, H[1] * 0.8, H[2] * 0.8);

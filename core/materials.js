@@ -1,7 +1,7 @@
 // P3D core/materials — материалы-слоты '<модель>.<часть>' с кэшем.
-// Имя слота хранится в material.name и material.userData.slot (как в Tumar): по нему MODELS.skinSlots
+// Имя слота хранится в material.name и material.userData.slot (как в исходной игре): по нему MODELS.skinSlots
 // подставляет картинку tex/models/<слот>.png. userData.uvm — метров на повтор фактуры (для generateUV при склейке).
-// Фактура по умолчанию берётся у игры: если есть глобальная MT(color, tex, rep, o) (Tumar) — через неё,
+// Фактура по умолчанию берётся у игры: если есть глобальная MT(color, tex, rep, o) (игра) — через неё,
 // иначе через P3D.config.texture(name, rep) → THREE.Texture | null, иначе просто цвет.
 (function (root) {
   'use strict';
@@ -42,7 +42,7 @@
   // фабрика на одну модель: const mt = P3D.materials('oak'); mt('bark', 0x5a4632, {tex:'wood.jpg', uvm:.8})
   function materials(model) { return (part, color, opts) => material(model + '.' + part, color, opts); }
 
-  // осветлить/затемнить цвет (как shade() в Tumar)
+  // осветлить/затемнить цвет (как shade() в исходной игре)
   function shade(c, k) {
     const r = Math.min(255, ((c >> 16) & 255) * k) | 0, g = Math.min(255, ((c >> 8) & 255) * k) | 0, b = Math.min(255, (c & 255) * k) | 0;
     return (r << 16) | (g << 8) | b;
