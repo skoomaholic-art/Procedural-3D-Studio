@@ -101,6 +101,6 @@
   }
 
   Object.assign(P3D, { defineGenerator, getGenerator, listGenerators, validateParams, build, resolvePreset, buildPreset, installInto, createModels, compareVersions: cmpVer, parseRef });
-  P3D.VERSION = '2.0.0';
+  P3D.VERSION = '2.1.0';
   P3D.SCHEMA_VERSION = 1;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

@@ -2,3 +2,4 @@ node_modules/
 .p3d-cache/
 out/
 *.log
+dist/p3d-library.js

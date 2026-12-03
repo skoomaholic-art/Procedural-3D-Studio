@@ -28,6 +28,7 @@ description: "Procedural 3D Studio: игровые 3D-модели кодом н
 - MeshLambertMaterial по умолчанию. MeshStandardMaterial — только где оправдано (`{standard:true}`).
 - Случайность только через `P3D.rng / P3D.stream(seed,'часть')`. Алгоритм — Park–Miller ×16807 из Tumar. Не менять: поменяются утверждённые модели.
 - Склейка обязательна: статичная модель — `P3D.bake` (3–10 мешей), фигура — `P3D.bakeJoints` (шарниры сохраняются, 15–25 мешей).
+- Код конкретной модели, если общий генератор не подходит, — в библиотеке `models/<категория>/<id>.js` (`P3D.defineGenerator`); студия подгружает его сама (`scripts/library-models.js`). Риг указывать типом из `P3D.RIGS` (`quadruped`, `biped`) — отчёт проверит его шарниры.
 - Присланный `.glb` из `models/list.json` важнее процедурной модели. Контракт `MODELS` (define/get/swap/place/along/instanced) не меняется: пресеты подключаются адаптером `P3D.installInto(MODELS, presets)`.
 - Не считать функцию готовой, пока она не найдена в коде и не прошла тест. Не выдумывать скрытые части без пометки.
 
