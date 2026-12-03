@@ -114,3 +114,18 @@ test('позы: применяются к ригу и сбрасываются',
   P.resetPose(h); assert.strictEqual(J.neck.rotation.x, 0);
   P.animateQuadruped(h, 0.3, 'trot'); assert.notStrictEqual(J.legFL.rotation.x, 0);
 });
+
+test('библиотека: код моделей из models/**/*.js подгружается после генераторов, риг двуногого проверяется', () => {
+  const fs = require('fs'), os = require('os'), path = require('path');
+  const lib = fs.mkdtempSync(path.join(os.tmpdir(), 'p3d-lib-')); fs.mkdirSync(path.join(lib, 'models/people'), { recursive: true });
+  fs.writeFileSync(path.join(lib, 'models/people/t.js'), `(function (root) { const P3D = root.P3D, THREE = root.THREE;
+    P3D.defineGenerator({ id: 'test.biped', version: '1.0.0', category: 'people', rig: 'biped', params: {}, build() {
+      const g = new THREE.Group(); P3D.rig(g, 'biped'); let parent = g;
+      for (const n of P3D.RIGS.biped) { const j = P3D.joint(g, parent, n, 0, 0.1, 0); P3D.add(j, new THREE.BoxGeometry(0.1, 0.1, 0.1), P3D.material('test.body', 0x888888)); parent = n === 'head' ? g : j; }
+      return g; } }); })(globalThis);`);
+  const { libraryModelFiles } = require('../scripts/library-models.js');
+  const files = libraryModelFiles(lib); assert.strictEqual(files.length, 1);
+  for (const f of files) require(f);
+  const g = P.build('test.biped', {}, 1); assert.ok(P.checkRig(g, P.RIGS.biped).ok);
+  assert.ok(!P.checkRig(new (globalThis.THREE.Group)(), P.RIGS.quadruped).ok);
+});

@@ -89,11 +89,12 @@ function buildAndReport(p, presets, { shots = false, outDir } = {}) {
     determinism: { ok: h1 === h2, hash: h1 },
     budget: { ok: !budget || val.metrics.triangles <= budget, triangles: val.metrics.triangles, budget },
     slots: { ok: val.metrics.slots.length > 0 && val.metrics.slots.every(s => /^[a-z0-9_]+\.[a-z0-9_]+$/.test(s)), slots: val.metrics.slots },
-    rig: gen.rig ? Object.assign({}, P.checkRig(g, ['body', 'neck', 'head', 'tail', 'legFL', 'legFR', 'legBL', 'legBR'])) : { ok: true, details: 'без рига' }
+    rig: gen.rig ? Object.assign({ type: gen.rig }, P.RIGS[gen.rig] ? P.checkRig(g, P.RIGS[gen.rig]) : { ok: false, missing: ['неизвестный тип рига ' + gen.rig] }) : { ok: true, details: 'без рига' }
   };
   const report = { id: p.id, version: p.version, date: new Date().toISOString(), ok: Object.values(checks).every(c => c.ok) && val.ok, engine: { studio: P.VERSION, three: 'r' + globalThis.THREE.REVISION, generator: gen.id + '@' + gen.version }, chain: r.chain, genMs, metrics: val.metrics, checks, errors: val.errors, warnings: val.warnings };
   if (shots) {
     const out = outDir || path.join(libDir(), 'previews', p.id); fs.mkdirSync(out, { recursive: true });
+    require('./library-models.js').writeLibraryBundle(); // просмотрщику — свежий код моделей библиотеки
     const spec = JSON.stringify({ preset: p.id + '@' + p.version, presets: presets.map(x => { const c = Object.assign({}, x); delete c.__file; return c; }) });
     const tmp = path.join(require('os').tmpdir(), 'p3d-spec-' + process.pid + '.json'); fs.writeFileSync(tmp, spec);
     const res = cp.spawnSync('python3', [path.join(STUDIO, 'scripts/screenshot.py'), '--spec-file', tmp, '--out', path.join(out, p.version)], { encoding: 'utf8' });

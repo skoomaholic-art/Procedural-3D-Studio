@@ -5,7 +5,7 @@
   python3 scripts/screenshot.py --generator nature.tree --params '{"species":"oak"}' --seed 42 --out out/oak
   python3 scripts/screenshot.py --preset oak.young --library ../model-library-and-preset-memory --out out/oak.young
 """
-import argparse, json, os, sys, glob, pathlib
+import argparse, json, os, sys, glob, pathlib, subprocess
 from playwright.sync_api import sync_playwright
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
@@ -17,6 +17,8 @@ def load_presets(lib):
     return out
 
 def shoot(spec, out, timeout=60000):
+    # свежий dist/p3d-library.js: код моделей из библиотеки (models/**/*.js) для просмотрщика
+    subprocess.run(['node', '-e', "require('./scripts/library-models.js').writeLibraryBundle()"], cwd=str(ROOT), check=False)
     os.makedirs(os.path.dirname(out) or '.', exist_ok=True)
     with sync_playwright() as p:
         b = p.chromium.launch(args=["--use-gl=swiftshader", "--enable-webgl", "--ignore-gpu-blocklist", "--allow-file-access-from-files"])

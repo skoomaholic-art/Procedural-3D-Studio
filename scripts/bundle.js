@@ -9,3 +9,4 @@ for (const f of [...order.core, ...order.extra, ...order.generators]) parts.push
 fs.mkdirSync(path.join(ROOT, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(ROOT, 'dist/p3d.js'), parts.join('\n'));
 console.log('dist/p3d.js', (fs.statSync(path.join(ROOT, 'dist/p3d.js')).size / 1024).toFixed(1) + ' KB');
+const lb = require('./library-models.js').writeLibraryBundle(); console.log('dist/p3d-library.js', lb.files.length + ' файл(ов) моделей библиотеки');
